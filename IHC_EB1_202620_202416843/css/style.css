@@ -1,0 +1,364 @@
+/* =========================================================
+   REGLA DE COLORES 60 - 30 - 10 (SIN EXCEPCIÓN)
+   60% Blanco / Gris claro
+   30% Verde claro
+   10% Verde oscuro
+   ========================================================= */
+:root {
+  --color-60-fondo: #f4f6f4;        /* 60% Blanco / Gris claro */
+  --color-60-tarjeta: #ffffff;      /* 60% Blanco puro para tarjetas */
+  --color-30-verde-claro: #a8d5ba;  /* 30% Verde claro */
+  --color-30-verde-suave: #d8efe0;  /* 30% Verde claro secundario */
+  --color-10-verde-oscuro: #1b5e20; /* 10% Verde oscuro */
+  --color-texto: #1e2b20;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: var(--color-60-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  transition: font-size 0.2s ease, background-color 0.2s ease;
+}
+
+/* =========================================================
+   MODO VISTA (Discapacidad de la vista: baja o alta)
+   ========================================================= */
+body.modo-vista-grande {
+  font-size: 1.35rem;
+}
+
+body.modo-vista-grande button,
+body.modo-vista-grande input,
+body.modo-vista-grande textarea {
+  font-size: 1.25rem;
+  padding: 14px 20px;
+}
+
+body.modo-vista-alto-contraste {
+  --color-60-fondo: #e6ebe6;
+  --color-30-verde-claro: #81c784;
+  --color-10-verde-oscuro: #0d3b12;
+  font-weight: bold;
+}
+
+/* =========================================================
+   BARRA DE NAVEGACIÓN GIRATORIA SIN FLECHAS (30% Verde claro)
+   Solo muestra la opción activa en el centro
+   ========================================================= */
+.header-principal {
+  background-color: var(--color-30-verde-claro);
+  padding: 18px 10px;
+  border-bottom: 4px solid var(--color-10-verde-oscuro);
+  display: flex;
+  justify-content: center;
+}
+
+.barra-giro {
+  width: 280px;
+  height: 54px;
+  background-color: var(--color-10-verde-oscuro);
+  color: var(--color-60-tarjeta);
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 500px;
+}
+
+.barra-giro:active {
+  cursor: grabbing;
+}
+
+.rueda-opciones {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opcion-giro {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-60-tarjeta);
+  opacity: 0;
+  transform: rotateX(90deg) scale(0.8);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.opcion-giro.activa {
+  opacity: 1;
+  transform: rotateX(0deg) scale(1);
+}
+
+/* =========================================================
+   CONTENEDOR Y TARJETAS (60% Blanco / Gris claro)
+   ========================================================= */
+.contenedor-principal {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.vista {
+  display: none;
+}
+
+.vista.activa {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tarjeta {
+  background-color: var(--color-60-tarjeta);
+  border: 2px solid var(--color-30-verde-claro);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+/* =========================================================
+   1. BLOQUE FORMULARIO DISPONIBLE (INICIO)
+   ========================================================= */
+.bloque-formulario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-30-verde-suave);
+  gap: 16px;
+}
+
+.texto-formulario {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-10-verde-oscuro);
+}
+
+/* =========================================================
+   2. CAMPOS DEL FORMULARIO (VISTA 2)
+   ========================================================= */
+.bloque-campos-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fila-campo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.etiqueta-campo {
+  font-weight: bold;
+  color: var(--color-10-verde-oscuro);
+  min-width: 110px;
+}
+
+.caja-texto {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid var(--color-30-verde-claro);
+  border-radius: 6px;
+  background-color: var(--color-60-fondo);
+  color: var(--color-texto);
+  font-size: 1rem;
+}
+
+.caja-texto:focus,
+.caja-sugerencia:focus {
+  outline: none;
+  border-color: var(--color-10-verde-oscuro);
+  background-color: var(--color-60-tarjeta);
+}
+
+.bloque-sugerencia {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caja-sugerencia {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 12px;
+  border: 2px solid var(--color-30-verde-claro);
+  border-radius: 6px;
+  background-color: var(--color-60-fondo);
+  color: var(--color-texto);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.contenedor-btn-derecha {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================================================
+   BOTONES (10% Verde oscuro)
+   ========================================================= */
+.btn-primario,
+.btn-opcion,
+.btn-accesibilidad {
+  background-color: var(--color-10-verde-oscuro);
+  color: var(--color-60-tarjeta);
+  border: 2px solid var(--color-10-verde-oscuro);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primario:hover,
+.btn-opcion:hover,
+.btn-accesibilidad:hover {
+  opacity: 0.9;
+}
+
+.btn-opcion {
+  background-color: var(--color-60-tarjeta);
+  color: var(--color-10-verde-oscuro);
+}
+
+.btn-opcion.seleccionado {
+  background-color: var(--color-10-verde-oscuro);
+  color: var(--color-60-tarjeta);
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Accesibilidad en columna (Modo Vista debajo de Modo Voz) */
+.grupo-accesibilidad-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.grupo-accesibilidad-columna .btn-accesibilidad {
+  min-width: 260px;
+  text-align: left;
+}
+
+/* Pregunta centrada con sus 2 botones */
+.bloque-pregunta-centrada {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grupo-botones-centrados {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   LISTA DE HORARIOS (INICIO)
+   ========================================================= */
+.lista-horarios {
+  list-style: none;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-horario {
+  background-color: var(--color-60-fondo);
+  border-left: 5px solid var(--color-10-verde-oscuro);
+  padding: 10px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.item-horario.elegido {
+  background-color: var(--color-30-verde-claro);
+  font-weight: bold;
+}
+
+/* =========================================================
+   LISTA DE PARTICIPACIÓN (VISTA 3)
+   ========================================================= */
+.encabezado-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-30-verde-claro);
+  color: var(--color-10-verde-oscuro);
+  font-weight: bold;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-top: 14px;
+}
+
+.lista-participantes {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-participante {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-60-fondo);
+  border-left: 5px solid var(--color-10-verde-oscuro);
+  padding: 12px 14px;
+  border-radius: 4px;
+}
+
+.nombre-participante {
+  font-weight: bold;
+}
+
+.cantidad-participacion {
+  background-color: var(--color-10-verde-oscuro);
+  color: var(--color-60-tarjeta);
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  min-width: 36px;
+  text-align: center;
+}
+
+.mensaje-estado {
+  margin-top: 10px;
+  font-weight: bold;
+  color: var(--color-10-verde-oscuro);
+}
+
+.oculto {
+  display: none;
+}

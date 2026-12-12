@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Participación</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN GIRATORIA (SIN FLECHAS, SOLO MUESTRA LA OPCIÓN ACTUAL) -->
+  <header class="header-principal">
+    <nav class="barra-giro" id="barraGiro" tabindex="0" aria-label="Navegación giratoria">
+      <div class="rueda-opciones" id="ruedaOpciones">
+        <div class="opcion-giro activa" data-vista="inicio">Inicio</div>
+        <div class="opcion-giro" data-vista="formulario">Formulario</div>
+        <div class="opcion-giro" data-vista="lista">Lista de Participación</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenedor-principal">
+
+    <!-- ==================== VISTA 1: INICIO ==================== -->
+    <section id="vista-inicio" class="vista activa">
+
+      <!-- 1. Texto Formulario disponible + Botón Ingresar a la derecha -->
+      <div class="tarjeta bloque-formulario">
+        <span class="texto-formulario">Formulario disponible</span>
+        <button type="button" class="btn-primario" id="btnIngresarFormulario">Ingresar</button>
+      </div>
+
+      <!-- 2. Buscar horario (Sí / No) -->
+      <div class="tarjeta bloque-pregunta">
+        <h2>Buscar horario</h2>
+        <div class="grupo-botones">
+          <button type="button" class="btn-opcion seleccionado" id="btnHorariosSi">Sí</button>
+          <button type="button" class="btn-opcion" id="btnHorariosNo">No</button>
+        </div>
+        <p id="mensajeEstadoHorarios" class="mensaje-estado"></p>
+      </div>
+
+      <!-- 3. Lista de horarios (activa abajo) + Botón Recordar horario -->
+      <div class="tarjeta bloque-horarios" id="contenedorListaHorarios">
+        <h3>Lista de horarios</h3>
+        <ul class="lista-horarios" id="listaHorarios">
+          <li class="item-horario elegido" data-horario="Lunes - 09:00 AM a 11:00 AM">Lunes - 09:00 AM a 11:00 AM</li>
+          <li class="item-horario" data-horario="Miércoles - 03:00 PM a 05:00 PM">Miércoles - 03:00 PM a 05:00 PM</li>
+          <li class="item-horario" data-horario="Viernes - 10:00 AM a 12:00 PM">Viernes - 10:00 AM a 12:00 PM</li>
+        </ul>
+        <button type="button" class="btn-primario" id="btnRecordarHorario">Recordar horario</button>
+        <p id="mensajeRecordatorio" class="mensaje-estado"></p>
+      </div>
+
+      <!-- 4. Modo Voz y Modo Vista (uno debajo del otro) -->
+      <div class="tarjeta bloque-accesibilidad">
+        <h3>Accesibilidad</h3>
+        <div class="grupo-accesibilidad-columna">
+          <button type="button" class="btn-accesibilidad btn-voz">Modo Voz: Desactivado</button>
+          <button type="button" class="btn-accesibilidad btn-vista">Modo Vista: Normal</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== VISTA 2: FORMULARIO ==================== -->
+    <section id="vista-formulario" class="vista">
+
+      <form id="formParticipacion" class="tarjeta bloque-campos-formulario">
+        <h2>Formulario</h2>
+
+        <!-- Nombre + input a la derecha -->
+        <div class="fila-campo">
+          <label for="inputNombre" class="etiqueta-campo">Nombre:</label>
+          <input type="text" id="inputNombre" class="caja-texto" placeholder="Ingrese su nombre" required>
+        </div>
+
+        <!-- Apellido + input a la derecha -->
+        <div class="fila-campo">
+          <label for="inputApellido" class="etiqueta-campo">Apellido:</label>
+          <input type="text" id="inputApellido" class="caja-texto" placeholder="Ingrese su apellido" required>
+        </div>
+
+        <!-- DNI + input a la derecha -->
+        <div class="fila-campo">
+          <label for="inputDni" class="etiqueta-campo">DNI:</label>
+          <input type="text" id="inputDni" class="caja-texto" maxlength="8" placeholder="Ingrese su DNI" required>
+        </div>
+
+        <!-- Sugerencia + textarea ampliable -->
+        <div class="bloque-sugerencia">
+          <label for="inputSugerencia" class="etiqueta-campo">Sugerencia:</label>
+          <textarea id="inputSugerencia" class="caja-sugerencia" rows="4" placeholder="Escriba su sugerencia aquí..."></textarea>
+        </div>
+
+        <!-- Botón Aceptar alineado a la derecha debajo del textbox -->
+        <div class="contenedor-btn-derecha">
+          <button type="submit" class="btn-primario" id="btnAceptarFormulario">Aceptar</button>
+        </div>
+
+        <p id="mensajeFormulario" class="mensaje-estado"></p>
+      </form>
+
+      <!-- Modo Voz y Modo Vista (uno debajo del otro) -->
+      <div class="tarjeta bloque-accesibilidad">
+        <h3>Accesibilidad</h3>
+        <div class="grupo-accesibilidad-columna">
+          <button type="button" class="btn-accesibilidad btn-voz">Modo Voz: Desactivado</button>
+          <button type="button" class="btn-accesibilidad btn-vista">Modo Vista: Normal</button>
+        </div>
+      </div>
+
+      <!-- Pregunta ¿Realizar de nuevo el cuestionario? centrada con sus 2 botones -->
+      <div class="tarjeta bloque-pregunta-centrada">
+        <h3>¿Realizar de nuevo el cuestionario?</h3>
+        <div class="grupo-botones-centrados">
+          <button type="button" class="btn-opcion" id="btnNuevoCuestionarioSi">Sí</button>
+          <button type="button" class="btn-opcion" id="btnNuevoCuestionarioNo">No</button>
+        </div>
+        <p id="mensajeNuevoCuestionario" class="mensaje-estado"></p>
+      </div>
+
+    </section>
+
+    <!-- ==================== VISTA 3: LISTA DE PARTICIPACIÓN ==================== -->
+    <section id="vista-lista" class="vista">
+
+      <!-- 1. Lista de participantes y cantidad de veces a la derecha -->
+      <div class="tarjeta bloque-participantes">
+        <h2>Lista de Participación</h2>
+        <div class="encabezado-tabla">
+          <span>Participante</span>
+          <span>Veces realizado</span>
+        </div>
+        <ul class="lista-participantes" id="listaParticipantes">
+          <li class="item-participante" data-nombre="carlos mendoza">
+            <span class="nombre-participante">Carlos Mendoza</span>
+            <span class="cantidad-participacion">3</span>
+          </li>
+          <li class="item-participante" data-nombre="lucia fernandez">
+            <span class="nombre-participante">Lucía Fernández</span>
+            <span class="cantidad-participacion">1</span>
+          </li>
+          <li class="item-participante" data-nombre="jorge ramirez">
+            <span class="nombre-participante">Jorge Ramírez</span>
+            <span class="cantidad-participacion">2</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Pregunta ¿Hacer de nuevo el formulario? centrada con sus 2 botones -->
+      <div class="tarjeta bloque-pregunta-centrada">
+        <h3>¿Hacer de nuevo el formulario?</h3>
+        <div class="grupo-botones-centrados">
+          <button type="button" class="btn-opcion" id="btnRehacerSi">Sí</button>
+          <button type="button" class="btn-opcion" id="btnRehacerNo">No</button>
+        </div>
+        <p id="mensajeRehacer" class="mensaje-estado"></p>
+      </div>
+
+      <!-- 3. Modo Voz y Modo Vista (uno debajo del otro) -->
+      <div class="tarjeta bloque-accesibilidad">
+        <h3>Accesibilidad</h3>
+        <div class="grupo-accesibilidad-columna">
+          <button type="button" class="btn-accesibilidad btn-voz">Modo Voz: Desactivado</button>
+          <button type="button" class="btn-accesibilidad btn-vista">Modo Vista: Normal</button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
